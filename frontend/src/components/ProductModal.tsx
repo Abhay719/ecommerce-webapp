@@ -158,8 +158,9 @@ export const ProductModal: React.FC = () => {
                 className="btn-primary modal-add-cart-btn"
                 onClick={handleAddToCart}
               >
-                <ShoppingBag size={18} />
-                <span>Add to Bag • ${(activeProduct.price * quantity).toFixed(2)}</span>
+                <ShoppingBag size={17} />
+                <span>Add to Bag</span>
+                <span className="modal-add-cart-total">${(activeProduct.price * quantity).toFixed(2)}</span>
               </button>
 
               <button
