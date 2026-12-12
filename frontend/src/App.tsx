@@ -132,7 +132,7 @@ function EcommerceStore() {
               className="btn-text-underline"
               onClick={() => setWishlistActive(false)}
             >
-              View Full Collection
+              Back to All Products
             </button>
           </div>
         )}
@@ -178,7 +178,7 @@ function EcommerceStore() {
                 onClick={handleResetFilters}
               >
                 <RotateCcw size={16} />
-                <span>Reset All Filters</span>
+                <span>Clear All Filters</span>
               </button>
             </div>
           ) : (

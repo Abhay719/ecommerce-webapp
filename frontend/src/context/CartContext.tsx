@@ -98,14 +98,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prev, { product, quantity, selectedColor }];
     });
-    addToast(`Added to Bag`, `${product.title} (x${quantity}) added.`, 'success');
+    addToast('Added to Cart', `${product.title} (x${quantity}) is in your cart.`, 'success');
   };
 
   const removeFromCart = (productId: string) => {
     const item = cart.find((i) => i.product.id === productId);
     setCart((prev) => prev.filter((i) => i.product.id !== productId));
     if (item) {
-      addToast('Removed from Bag', `${item.product.title} was removed.`, 'info');
+      addToast('Removed from Cart', `${item.product.title} was removed.`, 'info');
     }
   };
 

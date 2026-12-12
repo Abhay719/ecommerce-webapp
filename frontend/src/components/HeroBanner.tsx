@@ -11,7 +11,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onShopClick }) => {
       <div className="hero-content">
         <div className="hero-tag">
           <span className="hero-tag-dot"></span>
-          <span>AUTUMN 2026 EDITION — FLAGSHIP ARRIVALS</span>
+          <span>NEW ARRIVALS • UP TO 20% OFF THIS WEEK</span>
         </div>
 
         <h1 className="hero-title">
@@ -26,12 +26,12 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onShopClick }) => {
 
         <div className="hero-actions">
           <button type="button" className="btn-primary hero-cta-btn" onClick={onShopClick}>
-            <span>Explore Collection</span>
-            <ArrowRight size={18} />
+            <span>Shop Now</span>
+            <ArrowRight size={18} className="btn-arrow" />
           </button>
-          <a href="#featured" className="btn-secondary">
-            View Bestsellers
-          </a>
+          <button type="button" className="btn-secondary" onClick={onShopClick}>
+            View Best Sellers
+          </button>
         </div>
 
         {/* Highlight Metrics */}
@@ -51,8 +51,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onShopClick }) => {
               <Zap size={20} />
             </div>
             <div>
-              <strong>Express Global</strong>
-              <p>Free delivery over $150</p>
+              <strong>Free Shipping</strong>
+              <p>On all orders over $150</p>
             </div>
           </div>
 
@@ -61,8 +61,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onShopClick }) => {
               <Award size={20} />
             </div>
             <div>
-              <strong>Design Certified</strong>
-              <p>Red Dot 2026 Winner</p>
+              <strong>30-Day Returns</strong>
+              <p>No-questions-asked refunds</p>
             </div>
           </div>
 

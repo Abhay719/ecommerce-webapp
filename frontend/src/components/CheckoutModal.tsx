@@ -117,7 +117,7 @@ export const CheckoutModal: React.FC = () => {
               className="btn-primary continue-shopping-btn"
               onClick={handleClose}
             >
-              Back to Catalog
+              Continue Shopping
             </button>
           </div>
         ) : (
@@ -241,9 +241,15 @@ export const CheckoutModal: React.FC = () => {
                   disabled={isSubmitting || cart.length === 0}
                 >
                   {isSubmitting ? (
-                    <span>Authorizing Order...</span>
+                    <>
+                      <span className="btn-spinner" aria-hidden="true"></span>
+                      <span>Processing Payment...</span>
+                    </>
                   ) : (
-                    <span>Authorize & Place Order • ${total.toFixed(2)}</span>
+                    <>
+                      <Lock size={16} />
+                      <span>Place Order • ${total.toFixed(2)}</span>
+                    </>
                   )}
                 </button>
               </form>

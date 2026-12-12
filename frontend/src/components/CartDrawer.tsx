@@ -34,14 +34,14 @@ export const CartDrawer: React.FC = () => {
         <div className="drawer-header">
           <div className="drawer-title-wrap">
             <ShoppingBag size={20} />
-            <h3 className="drawer-title">Shopping Bag</h3>
+            <h3 className="drawer-title">Your Cart</h3>
             <span className="drawer-badge">{cart.reduce((s, i) => s + i.quantity, 0)}</span>
           </div>
           <button
             type="button"
             className="drawer-close-btn"
             onClick={() => setIsCartOpen(false)}
-            aria-label="Close shopping bag"
+            aria-label="Close cart"
           >
             <X size={20} />
           </button>
@@ -53,12 +53,12 @@ export const CartDrawer: React.FC = () => {
             {amountNeededForFreeShipping > 0 ? (
               <span>
                 Add <strong>${amountNeededForFreeShipping.toFixed(2)}</strong> more for{' '}
-                <strong>FREE Worldwide Shipping</strong>
+                <strong>FREE Shipping</strong>
               </span>
             ) : (
               <span className="free-shipping-unlocked">
                 <Sparkles size={15} />
-                <strong>You qualify for FREE Worldwide Express Shipping!</strong>
+                <strong>You've unlocked FREE Express Shipping!</strong>
               </span>
             )}
           </div>
@@ -77,14 +77,14 @@ export const CartDrawer: React.FC = () => {
               <div className="empty-cart-icon-wrap">
                 <ShoppingBag size={38} strokeWidth={1.5} />
               </div>
-              <h4>Your bag is currently empty</h4>
-              <p>Explore our flagship releases and add items to your collection.</p>
+              <h4>Your cart is empty</h4>
+              <p>Looks like you haven't added anything yet. Discover our best sellers.</p>
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-primary"
                 onClick={() => setIsCartOpen(false)}
               >
-                Browse Catalog
+                Start Shopping
               </button>
             </div>
           ) : (
@@ -177,8 +177,16 @@ export const CartDrawer: React.FC = () => {
               className="btn-primary checkout-trigger-btn"
               onClick={handleCheckoutClick}
             >
-              <span>Proceed to Checkout</span>
-              <ArrowRight size={18} />
+              <span>Checkout Securely • ${total.toFixed(2)}</span>
+              <ArrowRight size={18} className="btn-arrow" />
+            </button>
+
+            <button
+              type="button"
+              className="btn-text-link continue-shopping-link"
+              onClick={() => setIsCartOpen(false)}
+            >
+              Continue Shopping
             </button>
 
             <p className="checkout-guarantee-note">

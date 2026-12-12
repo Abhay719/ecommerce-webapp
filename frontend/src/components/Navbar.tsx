@@ -31,8 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="announcement-bar">
         <p>
           <Sparkles size={14} className="announcement-icon" />
-          <span>Complimentary worldwide express shipping on orders over $150</span>
-          <span className="announcement-code">CODE: <strong>AURA2026</strong></span>
+          <span>Free express shipping on orders over $150 • Extra 10% off with</span>
+          <span className="announcement-code"><strong>AURA2026</strong></span>
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Search size={18} className="search-icon" />
             <input
               type="text"
-              placeholder="Search audio, watches, electronics..."
+              placeholder="Search products, brands and more..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search catalog"
@@ -117,9 +117,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="cart-trigger-btn"
             onClick={() => setIsCartOpen(true)}
             aria-label="Open Cart"
+            title="View Cart"
           >
             <ShoppingBag size={19} />
-            <span className="cart-btn-label">Bag</span>
+            <span className="cart-btn-label">Cart</span>
             <span className="nav-badge cart-badge">{cartCount}</span>
           </button>
         </div>
@@ -132,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Search size={18} className="search-icon" />
             <input
               type="text"
-              placeholder="Search audio, watches, lifestyle..."
+              placeholder="Search products, brands and more..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search catalog"

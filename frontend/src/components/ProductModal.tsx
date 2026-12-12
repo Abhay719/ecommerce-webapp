@@ -114,6 +114,15 @@ export const ProductModal: React.FC = () => {
               )}
             </div>
 
+            <div className={`modal-stock-status ${activeProduct.stockCount > 15 ? 'in-stock' : activeProduct.stockCount > 0 ? 'low-stock' : 'out-of-stock'}`}>
+              <span className="stock-dot"></span>
+              {activeProduct.stockCount > 15
+                ? 'In Stock — Ships within 24 hours'
+                : activeProduct.stockCount > 0
+                  ? `Hurry! Only ${activeProduct.stockCount} left in stock`
+                  : 'Currently Out of Stock'}
+            </div>
+
             <p className="modal-description">{activeProduct.description}</p>
 
             {/* Specifications list */}
@@ -159,7 +168,7 @@ export const ProductModal: React.FC = () => {
                 onClick={handleAddToCart}
               >
                 <ShoppingBag size={17} />
-                <span>Add to Bag</span>
+                <span>Add to Cart</span>
                 <span className="modal-add-cart-total">${(activeProduct.price * quantity).toFixed(2)}</span>
               </button>
 
@@ -178,22 +187,22 @@ export const ProductModal: React.FC = () => {
               className="btn-secondary modal-buy-now-btn"
               onClick={handleBuyNow}
             >
-              Instant Express Checkout
+              Buy Now
             </button>
 
             {/* Guarantees */}
             <div className="modal-guarantees">
               <div className="guarantee-item">
                 <Truck size={16} />
-                <span>Express Dispatch (24h)</span>
+                <span>Free Shipping $150+</span>
               </div>
               <div className="guarantee-item">
                 <Shield size={16} />
-                <span>2-Year Full Warranty</span>
+                <span>2-Year Warranty</span>
               </div>
               <div className="guarantee-item">
                 <RotateCcw size={16} />
-                <span>30-Day Hassle-Free Returns</span>
+                <span>30-Day Returns</span>
               </div>
             </div>
           </div>
