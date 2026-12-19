@@ -44,6 +44,7 @@ app.get('/', (_req, res) => {
       products: '/api/products',
       categories: '/api/categories',
       orders: '/api/orders',
+      dashboard: '/api/dashboard/summary',
     },
   });
 });
